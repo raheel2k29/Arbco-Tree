@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import DirectoryBadges from '@/components/DirectoryBadges';
 
 export default function Footer() {
   return (
@@ -125,6 +126,11 @@ export default function Footer() {
               Request a Free Quote <span className="text-[10px]">→</span>
             </Link>
           </div>
+        </div>
+
+        {/* Verified Directory Badges & Accreditations Strip */}
+        <div className="mx-auto max-w-[1440px] px-4 lg:px-8 relative z-10">
+          <DirectoryBadges variant="footer" />
         </div>
 
         {/* Bottom Bar: Copyright & Terms */}

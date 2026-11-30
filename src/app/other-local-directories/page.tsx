@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import DirectoryBadges from '@/components/DirectoryBadges';
 import { SITE_CANONICAL_DOMAIN } from '@/lib/seoMetadata';
 import { SITE_URL, BUSINESS_NAME, BUSINESS_PHONE, BUSINESS_EMAIL } from '@/lib/schemaStructuredData';
 
@@ -232,6 +233,13 @@ export default function OtherLocalDirectoriesPage() {
             </div>
           </div>
         ))}
+      </section>
+
+      {/* Official Directory Badges & Trust Accreditations */}
+      <section className="pb-16 max-w-[1440px] mx-auto px-4 lg:px-8">
+        <div className="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200/80 shadow-xs">
+          <DirectoryBadges variant="page" />
+        </div>
       </section>
 
       {/* Local Citation & Directory Notice */}
