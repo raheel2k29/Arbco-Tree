@@ -34,6 +34,7 @@ export default function DirectoryBadges({ variant = 'footer', className = '' }: 
             justify-content: center !important;
             font-size: 13px !important;
             gap: 8px !important;
+            white-space: nowrap !important;
           }
           .wom-page-card .w4-star {
             width: 16px !important;
@@ -130,7 +131,7 @@ export default function DirectoryBadges({ variant = 'footer', className = '' }: 
                   href="https://www.wordofmouth.com.au/reviews/arbco-tree-services"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 bg-white text-slate-800 rounded-xl border border-slate-200 text-xs font-bold shadow-xs hover:border-[#7cc043] transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 bg-white text-slate-800 rounded-xl border border-slate-200 text-xs font-bold shadow-xs hover:border-[#7cc043] transition-colors whitespace-nowrap"
                 >
                   <span className="text-amber-500">★</span> Word of Mouth Verified
                 </a>
@@ -186,10 +187,10 @@ export default function DirectoryBadges({ variant = 'footer', className = '' }: 
     );
   }
 
-  // Refined Footer variant: crisp, large, perfectly readable icons inside unified cards
+  // Refined Footer variant: balanced, zero-overlap flex row with matching 56px height
   return (
     <div className={`pt-10 mt-12 border-t border-emerald-950/80 ${className}`}>
-      {/* Scoped CSS for Word of Mouth inside Card */}
+      {/* Scoped CSS for Word of Mouth inside its dedicated card */}
       <style dangerouslySetInnerHTML={{ __html: `
         .wom-footer-card .w4-bb {
           background: transparent !important;
@@ -202,15 +203,18 @@ export default function DirectoryBadges({ variant = 'footer', className = '' }: 
           justify-content: center !important;
           font-size: 13px !important;
           gap: 8px !important;
+          white-space: nowrap !important;
           cursor: pointer !important;
         }
         .wom-footer-card .w4-star {
           width: 15px !important;
           height: 15px !important;
+          flex-shrink: 0 !important;
         }
         .wom-footer-card .w4-wom-icon {
-          width: 22px !important;
-          height: 22px !important;
+          width: 20px !important;
+          height: 20px !important;
+          flex-shrink: 0 !important;
         }
         .wom-footer-card .w4-bb__label {
           font-size: 12px !important;
@@ -232,21 +236,21 @@ export default function DirectoryBadges({ variant = 'footer', className = '' }: 
           </p>
         </div>
 
-        {/* 4 Cards: Large, crisp, perfectly readable icons */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 items-center">
+        {/* 4 Cards in Flex Row: Zero overlap, each card has its natural width and 56px height */}
+        <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
           {/* Card 1: Purelocal */}
           <a
             href="https://www.purelocal.com.au/arbco-tree-services"
             target="_blank"
             rel="noopener noreferrer"
             title="Arbco Tree Services on Purelocal"
-            className="h-20 bg-white hover:bg-slate-50 rounded-2xl shadow-sm border border-slate-200/60 flex items-center justify-center p-3 transition-all duration-300 hover:scale-105 hover:shadow-md group"
+            className="h-[56px] px-4 bg-white hover:bg-slate-50 rounded-2xl shadow-sm border border-slate-200/60 flex items-center justify-center transition-all duration-300 hover:scale-105 hover:shadow-md shrink-0"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="https://ik.imagekit.io/mqpttb8ig/tr:q-100/badge250.png"
               alt="Arbco Tree Services - Purelocal Customer Approved"
-              className="h-14 sm:h-16 w-auto object-contain PLBADGE drop-shadow-xs transition-transform group-hover:scale-105"
+              className="h-10 sm:h-11 w-auto object-contain PLBADGE drop-shadow-xs"
               loading="lazy"
             />
           </a>
@@ -257,21 +261,21 @@ export default function DirectoryBadges({ variant = 'footer', className = '' }: 
             target="_blank"
             rel="noopener noreferrer"
             title="Arbco Tree Services on The Local List"
-            className="h-20 bg-white hover:bg-slate-50 rounded-2xl shadow-sm border border-slate-200/60 flex items-center justify-center p-3 transition-all duration-300 hover:scale-105 hover:shadow-md group"
+            className="h-[56px] px-4 bg-white hover:bg-slate-50 rounded-2xl shadow-sm border border-slate-200/60 flex items-center justify-center transition-all duration-300 hover:scale-105 hover:shadow-md shrink-0"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="https://thelocallist.com.au/badge/light.svg"
               alt="Listed on The Local List"
-              className="h-10 sm:h-11 w-auto object-contain drop-shadow-xs transition-transform group-hover:scale-105"
+              className="h-7 sm:h-8 w-auto object-contain drop-shadow-xs"
               loading="lazy"
             />
           </a>
 
           {/* Card 3: Word of Mouth */}
-          <div className="h-20 col-span-2 sm:col-span-1 lg:col-span-1 bg-white hover:bg-slate-50 rounded-2xl shadow-sm border border-slate-200/60 flex items-center justify-center p-3 transition-all duration-300 hover:scale-105 hover:shadow-md wom-footer-card">
+          <div className="h-[56px] px-4 bg-white hover:bg-slate-50 rounded-2xl shadow-sm border border-slate-200/60 flex items-center justify-center transition-all duration-300 hover:scale-105 hover:shadow-md wom-footer-card shrink-0">
             <div
-              className="wom-widget-v4 flex items-center justify-center w-full"
+              className="wom-widget-v4 flex items-center justify-center"
               data-business-id="2019103"
               data-type="badge-button"
               data-theme="light"
@@ -280,7 +284,7 @@ export default function DirectoryBadges({ variant = 'footer', className = '' }: 
                 href="https://www.wordofmouth.com.au/reviews/arbco-tree-services"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 text-slate-800 text-xs font-bold"
+                className="inline-flex items-center justify-center gap-2 text-slate-800 text-xs font-bold whitespace-nowrap"
               >
                 <span className="text-amber-500">★</span> Word of Mouth Verified
               </a>
@@ -293,13 +297,13 @@ export default function DirectoryBadges({ variant = 'footer', className = '' }: 
             target="_blank"
             rel="noopener noreferrer"
             title="Arbco Tree Services on Show Me Local"
-            className="h-20 bg-white hover:bg-slate-50 rounded-2xl shadow-sm border border-slate-200/60 flex items-center justify-center p-3 transition-all duration-300 hover:scale-105 hover:shadow-md group"
+            className="h-[56px] px-4 bg-white hover:bg-slate-50 rounded-2xl shadow-sm border border-slate-200/60 flex items-center justify-center transition-all duration-300 hover:scale-105 hover:shadow-md shrink-0"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="https://www.showmelocal.com/showmelocal-member-40387529"
               alt="Arbco Tree Services - Show Me Local Member"
-              className="h-13 sm:h-14 w-auto object-contain drop-shadow-xs transition-transform group-hover:scale-105"
+              className="h-9 sm:h-10 w-auto object-contain drop-shadow-xs"
               loading="lazy"
             />
           </a>
