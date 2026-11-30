@@ -66,6 +66,12 @@ export default function ServicesPage() {
                   <div className="absolute top-4 left-4 bg-[#051c0e]/80 backdrop-blur-sm text-[#7cc043] text-[10px] font-bold tracking-widest uppercase px-3 py-1 rounded-full border border-[#7cc043]/30">
                     {service.tag || 'PROFESSIONAL SERVICE'}
                   </div>
+                  {service.videoUrl && (
+                    <div className="absolute top-4 right-4 bg-[#051c0e]/85 backdrop-blur-sm text-white text-[10px] font-bold px-2.5 py-1 rounded-full border border-[#7cc043]/40 flex items-center gap-1.5 shadow-md">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#7cc043] animate-pulse"></span>
+                      <span>Watch Video</span>
+                    </div>
+                  )}
                 </div>
 
                 <div className="p-7 space-y-3">

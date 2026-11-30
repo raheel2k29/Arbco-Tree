@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { services, regions, slugify, allSuburbs } from '@/lib/locationData';
 import ServiceQuoteForm from '@/components/ServiceQuoteForm';
+import ServiceHeroVideo from '@/components/ServiceHeroVideo';
 import { generateCoreServiceJsonLd } from '@/lib/schemaStructuredData';
 import { priorityHubSuburbs } from '@/lib/internalLinking';
 import { getArticlesForService } from '@/lib/blogData';
@@ -566,26 +567,15 @@ export default async function ServiceDetailPage({
               </div>
             </div>
 
-            {/* Right Card: Feature Image */}
+            {/* Right Card: Feature Video / Image */}
             <div className="lg:col-span-5">
-              <div className="relative h-[380px] sm:h-[440px] w-full rounded-3xl overflow-hidden shadow-2xl border border-white/10 group">
-                <Image
-                  src={service.localImage || service.heroImage}
-                  alt={`${service.name} in Townsville`}
-                  fill
-                  priority
-                  className="object-cover group-hover:scale-105 transition-transform duration-700"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#051c0e]/80 via-transparent to-transparent" />
-                <div className="absolute bottom-6 left-6 right-6">
-                  <span className="text-[11px] font-bold uppercase tracking-widest text-[#7cc043] block">
-                    Certified Queensland Arborists
-                  </span>
-                  <p className="text-white font-heading font-extrabold text-lg mt-1">
-                    Servicing All 97 Townsville & Thuringowa Suburbs
-                  </p>
-                </div>
-              </div>
+              <ServiceHeroVideo
+                videoUrl={service.videoUrl}
+                poster={service.localImage || service.heroImage}
+                title={`${service.name} in Townsville`}
+                serviceName={service.name}
+                suburbText="Servicing All 97 Townsville & Thuringowa Suburbs"
+              />
             </div>
           </div>
         </div>
