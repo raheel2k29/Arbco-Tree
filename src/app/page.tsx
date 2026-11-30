@@ -112,18 +112,18 @@ export default function Home() {
       {/* Hero Section */}
       <section className="relative bg-emerald-950 pt-10 pb-16 sm:pt-16 sm:pb-24 lg:py-36 text-white overflow-hidden">
         {/* Looping HTML5 Background Video */}
-        <div className="absolute top-0 left-0 right-0 h-[460px] sm:h-[560px] lg:h-full z-0 overflow-hidden">
+        <div className="absolute top-0 left-0 right-0 h-[480px] sm:h-[580px] lg:h-full z-0 overflow-hidden">
           <video
             autoPlay
             loop
             muted
             playsInline
-            className="h-full w-full object-cover object-[center_25%] opacity-65 lg:opacity-75"
+            className="h-full w-full object-cover object-[center_25%] opacity-90 brightness-115 contrast-[1.05] lg:opacity-75 lg:brightness-100 lg:contrast-100"
           >
             <source src="/hero-video.mp4" type="video/mp4" />
             Your browser does not support the video tag.
           </video>
-          <div className="absolute inset-0 bg-gradient-to-b from-slate-950/70 via-slate-950/50 to-emerald-950 lg:hidden" />
+          <div className="absolute inset-0 bg-gradient-to-b from-slate-950/40 via-slate-950/20 to-emerald-950/95 lg:hidden" />
           <div className="hidden lg:block absolute inset-0 bg-slate-950/50" />
         </div>
         
@@ -131,10 +131,10 @@ export default function Home() {
           <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
             {/* Left Column: Heading and info */}
             <div className="lg:col-span-7 space-y-6 min-w-0">
-              <span className="text-[#7cc043] font-black uppercase tracking-widest text-xs sm:text-sm block font-heading reveal-fade-in">
+              <span className="text-[#7cc043] font-black uppercase tracking-widest text-xs sm:text-sm block font-heading drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)] reveal-fade-in">
                 SAFE. RELIABLE. PROFESSIONAL.
               </span>
-              <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl leading-tight font-heading text-white reveal-slide-up delay-75">
+              <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl leading-tight font-heading text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)] reveal-slide-up delay-75">
                 Expert Tree <br />
                 Removal & Arborist <br />
                 Services in{" "}
@@ -143,7 +143,7 @@ export default function Home() {
                   <span className="absolute -bottom-1 left-0 right-0 h-[3px] bg-[#7cc043] rounded-full transform -rotate-2" />
                 </span>
               </h1>
-              <p className="max-w-xl text-base sm:text-lg text-slate-300 leading-relaxed font-sans reveal-slide-up delay-150">
+              <p className="max-w-xl text-base sm:text-lg text-slate-100 leading-relaxed font-sans drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)] reveal-slide-up delay-150">
                 Arbco Tree Services provides professional tree removal, pruning, stump grinding and arborist services with a focus on safety, care and customer satisfaction.
               </p>
               
