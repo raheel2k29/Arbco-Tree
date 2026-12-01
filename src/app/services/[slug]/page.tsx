@@ -4,7 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { services, regions, slugify, allSuburbs } from '@/lib/locationData';
 import ServiceQuoteForm from '@/components/ServiceQuoteForm';
-import ServiceHeroVideo from '@/components/ServiceHeroVideo';
+import BackgroundVideo from '@/components/BackgroundVideo';
 import { generateCoreServiceJsonLd } from '@/lib/schemaStructuredData';
 import { priorityHubSuburbs } from '@/lib/internalLinking';
 import { getArticlesForService } from '@/lib/blogData';
@@ -487,16 +487,26 @@ export default async function ServiceDetailPage({
 
       {/* Hero Section */}
       <section className="relative pt-32 pb-24 px-4 overflow-hidden bg-[#051c0e] text-white">
-        {/* Background Image Overlay */}
-        <div
-          className="absolute inset-0 opacity-25 bg-cover bg-center"
-          style={{ backgroundImage: `url('${service.heroImage}')` }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#051c0e] via-[#051c0e]/85 to-[#051c0e]/90" />
+        {/* Background Video (with fallback image & mobile brightness optimization) */}
+        <div className="absolute inset-0 z-0 overflow-hidden">
+          {service.videoUrl ? (
+            <BackgroundVideo
+              src={service.videoUrl}
+              poster={service.localImage || service.heroImage}
+              className="h-full w-full object-cover object-center opacity-90 brightness-125 contrast-105 lg:opacity-55 lg:brightness-105 lg:contrast-100"
+            />
+          ) : (
+            <div
+              className="absolute inset-0 opacity-30 bg-cover bg-center"
+              style={{ backgroundImage: `url('${service.heroImage}')` }}
+            />
+          )}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#051c0e]/45 via-[#051c0e]/30 to-[#051c0e]/95 lg:bg-gradient-to-t lg:from-[#051c0e] lg:via-[#051c0e]/70 lg:to-[#051c0e]/80" />
+        </div>
 
         <div className="max-w-[1440px] mx-auto relative z-10">
           {/* Breadcrumb */}
-          <div className="flex items-center text-xs text-slate-400 gap-2 mb-6 font-medium">
+          <div className="flex items-center text-xs text-slate-300 gap-2 mb-6 font-medium drop-shadow">
             <Link href="/" className="hover:text-[#7cc043] transition-colors">
               Home
             </Link>
@@ -511,13 +521,13 @@ export default async function ServiceDetailPage({
           <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
             {/* Left Content */}
             <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#7cc043]/20 border border-[#7cc043]/30 text-[#7cc043] text-xs font-bold tracking-widest uppercase">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#7cc043]/20 border border-[#7cc043]/30 text-[#7cc043] text-xs font-bold tracking-widest uppercase backdrop-blur-sm">
                 <span>🌿</span> {service.tag || 'PROFESSIONAL ARBORIST SERVICES'}
               </div>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight font-heading leading-tight">
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight font-heading leading-tight drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]">
                 {service.name} <span className="text-[#7cc043]">Townsville</span>
               </h1>
-              <p className="text-lg md:text-xl text-slate-300 max-w-2xl font-sans leading-relaxed">
+              <p className="text-lg md:text-xl text-slate-100 max-w-2xl font-sans leading-relaxed drop-shadow-[0_1px_5px_rgba(0,0,0,0.85)]">
                 {details.subheading}
               </p>
 
@@ -567,15 +577,26 @@ export default async function ServiceDetailPage({
               </div>
             </div>
 
-            {/* Right Card: Feature Video / Image */}
+            {/* Right Card: Feature Image */}
             <div className="lg:col-span-5">
-              <ServiceHeroVideo
-                videoUrl={service.videoUrl}
-                poster={service.localImage || service.heroImage}
-                title={`${service.name} in Townsville`}
-                serviceName={service.name}
-                suburbText="Servicing All 97 Townsville & Thuringowa Suburbs"
-              />
+              <div className="relative h-[380px] sm:h-[440px] w-full rounded-3xl overflow-hidden shadow-2xl border border-white/10 group">
+                <Image
+                  src={service.localImage || service.heroImage}
+                  alt={`${service.name} in Townsville`}
+                  fill
+                  priority
+                  className="object-cover group-hover:scale-105 transition-transform duration-700"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#051c0e]/80 via-transparent to-transparent" />
+                <div className="absolute bottom-6 left-6 right-6">
+                  <span className="text-[11px] font-bold uppercase tracking-widest text-[#7cc043] block">
+                    Certified Queensland Arborists
+                  </span>
+                  <p className="text-white font-heading font-extrabold text-lg mt-1">
+                    Servicing All 97 Townsville & Thuringowa Suburbs
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </div>

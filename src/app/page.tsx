@@ -8,6 +8,7 @@ import { blogArticles } from "@/lib/blogData";
 import { generateHomepageJsonLd } from "@/lib/schemaStructuredData";
 import { trackQuoteSubmission } from "@/lib/analytics";
 import GoogleReviews from "@/components/GoogleReviews";
+import BackgroundVideo from "@/components/BackgroundVideo";
 
 export default function Home() {
   const [rotation, setRotation] = useState(0);
@@ -112,19 +113,14 @@ export default function Home() {
       {/* Hero Section */}
       <section className="relative bg-emerald-950 pt-10 pb-16 sm:pt-16 sm:pb-24 lg:py-36 text-white overflow-hidden">
         {/* Looping HTML5 Background Video */}
-        <div className="absolute top-0 left-0 right-0 h-[480px] sm:h-[580px] lg:h-full z-0 overflow-hidden">
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="h-full w-full object-cover object-[center_25%] opacity-90 brightness-115 contrast-[1.05] lg:opacity-75 lg:brightness-100 lg:contrast-100"
-          >
-            <source src="/hero-video.mp4" type="video/mp4" />
-            Your browser does not support the video tag.
-          </video>
-          <div className="absolute inset-0 bg-gradient-to-b from-slate-950/40 via-slate-950/20 to-emerald-950/95 lg:hidden" />
-          <div className="hidden lg:block absolute inset-0 bg-slate-950/50" />
+        <div className="absolute top-0 left-0 right-0 h-[480px] sm:h-[580px] lg:h-full z-0 overflow-hidden bg-emerald-950">
+          <BackgroundVideo
+            src="/hero-video.mp4"
+            poster="/hero-poster.jpg"
+            className="h-full w-full object-cover object-[center_25%] opacity-95 brightness-125 contrast-105 lg:opacity-80 lg:brightness-105 lg:contrast-100"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-slate-950/30 via-slate-950/15 to-emerald-950/90 lg:hidden" />
+          <div className="hidden lg:block absolute inset-0 bg-slate-950/45" />
         </div>
         
         <div className="relative z-10 mx-auto max-w-[1440px] px-4 lg:px-8">
