@@ -117,10 +117,10 @@ export default function Home() {
           <BackgroundVideo
             src="/hero-video.mp4"
             poster="/hero-poster.jpg"
-            className="h-full w-full object-cover object-[center_25%] opacity-95 brightness-125 contrast-105 lg:opacity-80 lg:brightness-105 lg:contrast-100"
+            className="h-full w-full object-cover object-[center_25%] opacity-100 brightness-125 contrast-105 lg:opacity-85 lg:brightness-110 lg:contrast-100"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-slate-950/30 via-slate-950/15 to-emerald-950/90 lg:hidden" />
-          <div className="hidden lg:block absolute inset-0 bg-slate-950/45" />
+          <div className="absolute inset-0 bg-gradient-to-b from-slate-950/20 via-transparent to-emerald-950/85 lg:hidden" />
+          <div className="hidden lg:block absolute inset-0 bg-slate-950/35" />
         </div>
         
         <div className="relative z-10 mx-auto max-w-[1440px] px-4 lg:px-8">
