@@ -61,7 +61,8 @@ export const services = [
     heroImage: "https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&q=80&w=1200",
     contentImage1: "/tree-removal-action-1.jpg",
     contentImage2: "/tree-removal-action-2.jpg",
-    videoUrl: "/videos/tree-removal.mp4"
+    videoUrl: "/videos/tree-removal.mp4",
+    videoPoster: "/videos/posters/tree-removal.jpg"
   },
   {
     id: "stump-grinding",
@@ -73,7 +74,8 @@ export const services = [
     heroImage: "https://images.unsplash.com/photo-1588698188164-3e9a53bcfae9?auto=format&fit=crop&q=80&w=1200",
     contentImage1: "/stump-grinding-action-1.jpg",
     contentImage2: "/stump-grinding-action-2.jpg",
-    videoUrl: "/videos/stump-grinding.mp4"
+    videoUrl: "/videos/stump-grinding.mp4",
+    videoPoster: "/videos/posters/stump-grinding.jpg"
   },
   {
     id: "palm-tree-removal",
@@ -85,7 +87,8 @@ export const services = [
     heroImage: "https://images.unsplash.com/photo-1498522271744-cdd435c13f24?auto=format&fit=crop&q=80&w=1200",
     contentImage1: "/palm-tree-removal-action-1.jpg",
     contentImage2: "/palm-tree-removal-action-2.jpg",
-    videoUrl: "/videos/palm-tree-removal.mp4"
+    videoUrl: "/videos/palm-tree-removal.mp4",
+    videoPoster: "/videos/posters/palm-tree-removal.jpg"
   },
   {
     id: "tree-pruning-lopping",
@@ -97,7 +100,8 @@ export const services = [
     heroImage: "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&q=80&w=1200",
     contentImage1: "/tree-pruning-action-1.jpg",
     contentImage2: "/tree-pruning-action-2.jpg",
-    videoUrl: "/videos/tree-pruning-lopping.mp4"
+    videoUrl: "/videos/tree-pruning-lopping.mp4",
+    videoPoster: "/videos/posters/tree-pruning-lopping.jpg"
   },
   {
     id: "emergency-tree-removal",
@@ -109,7 +113,8 @@ export const services = [
     heroImage: "https://images.unsplash.com/photo-1516214104703-d870798883c5?auto=format&fit=crop&q=80&w=1200",
     contentImage1: "/emergency-tree-action-1.jpg",
     contentImage2: "/emergency-tree-action-2.jpg",
-    videoUrl: "/videos/emergency-tree-removal.mp4"
+    videoUrl: "/videos/emergency-tree-removal.mp4",
+    videoPoster: "/videos/posters/emergency-tree-removal.jpg"
   },
   {
     id: "wood-chipping-mulching",
@@ -121,7 +126,8 @@ export const services = [
     heroImage: "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&q=80&w=1200",
     contentImage1: "/mulching-action-1.jpg",
     contentImage2: "/mulching-action-2.jpg",
-    videoUrl: "/videos/wood-chipping-mulching.mp4"
+    videoUrl: "/videos/wood-chipping-mulching.mp4",
+    videoPoster: "/videos/posters/wood-chipping-mulching.jpg"
   },
   {
     id: "land-clearing",
@@ -133,7 +139,8 @@ export const services = [
     heroImage: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&q=80&w=1200",
     contentImage1: "/land-clearing-action-1.jpg",
     contentImage2: "/land-clearing-action-2.jpg",
-    videoUrl: "/videos/land-clearing.mp4"
+    videoUrl: "/videos/land-clearing.mp4",
+    videoPoster: "/videos/posters/land-clearing.jpg"
   }
 ];
 

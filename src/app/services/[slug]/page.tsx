@@ -486,14 +486,14 @@ export default async function ServiceDetailPage({
       />
 
       {/* Hero Section */}
-      <section className="relative pt-32 pb-24 px-4 overflow-hidden bg-[#051c0e] text-white">
-        {/* Background Video (with fallback image & mobile brightness optimization) */}
-        <div className="absolute inset-0 z-0 overflow-hidden">
+      <section className="relative pt-10 pb-16 sm:pt-16 sm:pb-24 lg:py-28 px-4 overflow-hidden bg-[#051c0e] text-white">
+        {/* Background Video — mirrors homepage mobile 16:9-friendly framing and fades seamlessly into dark emerald */}
+        <div className="absolute top-0 left-0 right-0 h-[480px] sm:h-[580px] lg:h-full z-0 overflow-hidden bg-[#051c0e]">
           {service.videoUrl ? (
             <BackgroundVideo
               src={service.videoUrl}
-              poster={service.localImage || service.heroImage}
-              className="h-full w-full object-cover object-center opacity-95 brightness-125 contrast-105 lg:opacity-70 lg:brightness-110 lg:contrast-100"
+              poster={service.videoPoster || service.localImage || service.heroImage}
+              className="h-full w-full object-cover object-[center_25%] opacity-100 brightness-125 contrast-105 lg:opacity-75 lg:brightness-110 lg:contrast-100"
             />
           ) : (
             <div
@@ -501,7 +501,8 @@ export default async function ServiceDetailPage({
               style={{ backgroundImage: `url('${service.heroImage}')` }}
             />
           )}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#051c0e]/30 via-[#051c0e]/15 to-[#051c0e]/90 lg:bg-gradient-to-t lg:from-[#051c0e]/90 lg:via-[#051c0e]/50 lg:to-[#051c0e]/60" />
+          <div className="absolute inset-0 bg-gradient-to-b from-slate-950/20 via-transparent to-[#051c0e]/95 lg:hidden" />
+          <div className="hidden lg:block absolute inset-0 bg-gradient-to-t from-[#051c0e]/85 via-[#051c0e]/40 to-[#051c0e]/50" />
         </div>
 
         <div className="max-w-[1440px] mx-auto relative z-10">
